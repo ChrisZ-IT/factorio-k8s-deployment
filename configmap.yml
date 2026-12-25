@@ -315,8 +315,8 @@ data:
     fi
 
     # Ensure user has permission and old server files have been cleaned up
-    chmod -R 755 _DOLLAR_{HOME}/factorio-server
-    rm -rf _DOLLAR_{HOME}/factorio-server/*
+    chmod -R 755 /data/factorio-server
+    rm -rf /data/factorio-server/*
 
     # Download latest server version
     download_path="https://factorio.com/get-download/stable/headless/_DOLLAR_{dl_arch}"
@@ -325,4 +325,4 @@ data:
 
     # extracts server files
     tar -xvf _DOLLAR_{HOME}/temp/factorio_server.tar.xz -C _DOLLAR_{HOME}/temp
-    mv _DOLLAR_{HOME}/temp/factorio/* _DOLLAR_{HOME}/factorio-server
+    mv _DOLLAR_{HOME}/temp/factorio/* /data/factorio-server
