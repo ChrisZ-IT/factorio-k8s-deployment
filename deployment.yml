@@ -21,7 +21,6 @@ spec:
       securityContext:
         runAsUser: 1026
         runAsGroup: 100
-        fsGroup: 100
       volumes:
         - name: factorio-gamefiles-volume
           persistentVolumeClaim:
@@ -35,20 +34,20 @@ spec:
             defaultMode: 0755
       initContainers:
       - name: init-downloader
-        image: docker.io/chriszit/factorio-server-base:1.0.1
+        image: docker.io/chriszit/factorio-server-base:1.0.2
         imagePullPolicy: IfNotPresent
-        command: ['sh', '-c', '/home/serviceuser/download.sh']
+        command: ['sh', '-c', '/data/download.sh']
         volumeMounts:
         - name: factorio-gamefiles-volume
-          mountPath: /home/serviceuser/factorio-server
+          mountPath: /data/factorio-server
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/download.sh
+          mountPath: /data/download.sh
           subPath: download.sh
       containers:
       - name: factorio-server
         image: debian:stable-slim
         imagePullPolicy: Always
-        workingDir: /home/serviceuser/factorio-server
+        workingDir: /data/factorio-server
         resources:
           limits:
             cpu: "4"
@@ -67,49 +66,49 @@ spec:
           - 'sh'
           - '-c'
           - |
-            SAVE_FILE="/home/serviceuser/saves/_DOLLAR_WORLD_NAME.zip"
-            FACTORIO_BIN="/home/serviceuser/factorio-server/bin/x64/factorio"
-            CONFIG_PATH="/home/serviceuser/config"
+            SAVE_FILE="/data/saves/_DOLLAR_WORLD_NAME.zip"
+            FACTORIO_BIN="/data/factorio-server/bin/x64/factorio"
+            CONFIG_PATH="/data/config"
 
-            chmod -R 755 /home/serviceuser/saves
+            chmod -R 755 /data/saves
 
             if [ ! -f "_DOLLAR_SAVE_FILE" ]; then
-                "_DOLLAR_FACTORIO_BIN" \
-                  --create "_DOLLAR_{SAVE_FILE}" \
-                  --map-gen-settings "_DOLLAR_CONFIG_PATH/map-gen-settings.json" \
-                  --map-settings "_DOLLAR_CONFIG_PATH/map-settings.json"
+              exec "_DOLLAR_FACTORIO_BIN" \
+                --create "_DOLLAR_{SAVE_FILE}" \
+                --map-gen-settings "_DOLLAR_CONFIG_PATH/map-gen-settings.json" \
+                --map-settings "_DOLLAR_CONFIG_PATH/map-settings.json"
             fi
 
-            "_DOLLAR_FACTORIO_BIN" \
-            --start-server "_DOLLAR_SAVE_FILE" \
-            --server-settings "_DOLLAR_CONFIG_PATH/server-settings.json" \
-            --server-adminlist "_DOLLAR_CONFIG_PATH/server-adminlist.json" \
-            --use-server-whitelist \
-            --server-whitelist "_DOLLAR_CONFIG_PATH/server-whitelist.json" \
-            --server-banlist "_DOLLAR_CONFIG_PATH/server-banlist.json"
+            exec "_DOLLAR_FACTORIO_BIN" \
+              --start-server "_DOLLAR_SAVE_FILE" \
+              --server-settings "_DOLLAR_CONFIG_PATH/server-settings.json" \
+              --server-adminlist "_DOLLAR_CONFIG_PATH/server-adminlist.json" \
+              --use-server-whitelist \
+              --server-whitelist "_DOLLAR_CONFIG_PATH/server-whitelist.json" \
+              --server-banlist "_DOLLAR_CONFIG_PATH/server-banlist.json"
         volumeMounts:
         - name: factorio-gamefiles-volume
-          mountPath: /home/serviceuser/factorio-server
+          mountPath: /data/factorio-server
         - name: factorio-saves-volume
-          mountPath: /home/serviceuser/saves
+          mountPath: /data/saves
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/config/server-settings.json
+          mountPath: /data/config/server-settings.json
           subPath: server-settings.json
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/config/map-gen-settings.json
+          mountPath: /data/config/map-gen-settings.json
           subPath: map-gen-settings.json
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/config/map-settings.json
+          mountPath: /data/config/map-settings.json
           subPath: map-settings.json
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/factorio-server/mods/mod-list.json
+          mountPath: /data/factorio-server/mods/mod-list.json
           subPath: mod-list.json
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/config/server-adminlist.json
+          mountPath: /data/config/server-adminlist.json
           subPath: server-adminlist.json
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/config/server-whitelist.json
+          mountPath: /data/config/server-whitelist.json
           subPath: server-whitelist.json
         - name: factorio-game-configs
-          mountPath: /home/serviceuser/config/server-banlist.json
+          mountPath: /data/config/server-banlist.json
           subPath: server-banlist.json
