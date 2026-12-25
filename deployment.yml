@@ -80,12 +80,12 @@ spec:
             fi
 
             exec "_DOLLAR_FACTORIO_BIN" \
-            --start-server "_DOLLAR_SAVE_FILE" \
-            --server-settings "_DOLLAR_CONFIG_PATH/server-settings.json" \
-            --server-adminlist "_DOLLAR_CONFIG_PATH/server-adminlist.json" \
-            --use-server-whitelist \
-            --server-whitelist "_DOLLAR_CONFIG_PATH/server-whitelist.json" \
-            --server-banlist "_DOLLAR_CONFIG_PATH/server-banlist.json"
+              --start-server "_DOLLAR_SAVE_FILE" \
+              --server-settings "_DOLLAR_CONFIG_PATH/server-settings.json" \
+              --server-adminlist "_DOLLAR_CONFIG_PATH/server-adminlist.json" \
+              --use-server-whitelist \
+              --server-whitelist "_DOLLAR_CONFIG_PATH/server-whitelist.json" \
+              --server-banlist "_DOLLAR_CONFIG_PATH/server-banlist.json"
         volumeMounts:
         - name: factorio-gamefiles-volume
           mountPath: /data/factorio-server
